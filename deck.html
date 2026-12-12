@@ -3,11 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아라AI 게임 만들기 발표자료</title>
-<script>location.replace('https://claude.ai/artifact/RnPnQmf47oY7uDWPKm6b2U#slide-3dd33bdac6c2');</script>
+<title>아라AI 게임 만들기: 에이전트 세팅부터 마켓까지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#1E1638}
+body{--s:.2;display:flex;flex-direction:column;align-items:center;gap:calc(24px*var(--s) + 6px);padding:calc(24px*var(--s) + 6px) 0}
+.frame{width:calc(1920px*var(--s));height:calc(1080px*var(--s));overflow:hidden;flex:none}
+.frame>section{width:1920px;height:1080px;overflow:hidden;transform:scale(var(--s));transform-origin:0 0}
+section aside{display:none}
+img{display:block}
+section{--dark:#1E1638;--light:#FAF8FD;--tint:#EFEAFA;--accent:#5941AF;--soft:#4B4563;padding:128px;background:#FAF8FD;color:#1E1638;font-family:'Noto Sans KR',Arial,sans-serif;display:flex;flex-direction:column}
+h1{font-size:120px;font-weight:800;line-height:1.15;letter-spacing:-2px}
+h2{font-size:72px;font-weight:800;line-height:1.15;letter-spacing:-1px}
+h3{font-size:44px;font-weight:700;line-height:1.25}
+.eyebrow{font-size:32px;font-weight:700;color:#5941AF;padding-bottom:24px}
+.lead{font-size:44px;line-height:1.4;color:#4B4563;padding-top:32px}
+.body{font-size:32px;line-height:1.5;color:#4B4563}
+.small{font-size:24px;line-height:1.5;color:#4B4563}
+.tint{background:#EFEAFA}
+.dark{background:#1E1638;color:#FAF8FD}
+.dark .eyebrow{color:#C9BBF5}
+.dark .lead{color:#D8D0EE}
+.dark .body{color:#D8D0EE}
+.dark .steptext{color:#FAF8FD}
+.dark .n{background:#C9BBF5;color:#1E1638}
+.accent{background:#5941AF;color:#FAF8FD}
+.accent .eyebrow{color:#E4DCFA}
+.steps{display:flex;flex-direction:column;gap:36px;padding-top:64px}
+.step{display:flex;flex-direction:row;gap:36px;align-items:center}
+.n{width:88px;height:88px;flex:none;border-radius:44px;background:#5941AF;color:#FAF8FD;font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steptext{font-size:44px;font-weight:700;line-height:1.3}
+.key{color:#5941AF}
+.dark .key{color:#C9BBF5}
+.row{display:flex;flex-direction:row;gap:96px;align-items:center;flex:1}
+.col{display:flex;flex-direction:column;flex:1}
+.qr{display:flex;flex-direction:column;align-items:center;gap:20px;width:440px;flex:none;background:#FFFFFF;border:3px solid #E0D8F5;border-radius:36px;padding:36px}
+.qr img{width:360px;height:360px;object-fit:contain}
+.qrcap{font-size:24px;font-weight:700;color:#1E1638;text-align:center;line-height:1.4}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;padding-top:64px}
+.card{background:#FFFFFF;border:3px solid #E0D8F5;border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.tint .card{border-color:#D5CAF2}
+.cardnum{font-size:32px;font-weight:800;color:#5941AF}
+.cardtext{font-size:24px;line-height:1.5;color:#4B4563}
+.cmd{font-family:'JetBrains Mono','Courier New',monospace;font-size:32px;font-weight:500;background:#1E1638;color:#F3EEFF;border-radius:20px;padding:28px 36px;line-height:1.4}
+.cmdlabel{font-size:24px;font-weight:700;color:#5941AF;padding-top:36px;padding-bottom:12px}
+.note{font-size:24px;line-height:1.5;color:#4B4563;background:#EFEAFA;border-radius:20px;padding:24px 32px}
+.tint .note{background:#FFFFFF}
+.dark .note{background:#2E2452;color:#D8D0EE}
+.spacer{flex:1}
+.say{font-size:72px;font-weight:800;color:#5941AF;line-height:1.3;padding-top:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:64px}
+.choice{background:#FAF8FD;color:#1E1638;border-radius:36px;padding:48px;display:flex;flex-direction:column;gap:20px}
+.choice .body{color:#4B4563}
+.coverrow{display:flex;flex-direction:row;gap:48px;align-items:center}
+.coverrow img{width:160px;height:160px;object-fit:contain}
+.accent>.body{color:#E4DCFA}
+
+</style>
 </head>
 <body>
-<p>발표자료로 이동하고 있어요.</p>
-<p><a href="https://claude.ai/artifact/RnPnQmf47oY7uDWPKm6b2U#slide-3dd33bdac6c2">자동으로 넘어가지 않으면 여기를 눌러 주세요.</a></p>
+<div class="frame"><section id="cover" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<div class="coverrow"><img src="deck-assets/icon.png" alt="보라색 바탕의 구름 캐릭터, 아라AI 앱 아이콘"><p class="eyebrow">아라AI 게임 만들기 워크숍</p></div>
+<h1>말로 만드는<br>내 게임</h1>
+<p class="lead">에이전트 세팅부터 게임 마켓에 올리기까지</p>
+<div class="spacer"></div>
+<aside>오늘은 코드를 직접 쓰지 않습니다. AI 코딩 도우미에게 말로 설명해서 게임을 만들고, 마켓에 올려 같이 해 봅니다.</aside>
+</section></div>
+<div class="frame"><section id="flow" class="tint" data-transition="fade">
+<p class="eyebrow">오늘 할 일</p>
+<h2>여섯 걸음이면 끝나요</h2>
+<div class="grid3">
+<div class="card"><p class="cardnum">1</p><h3>앱 설치</h3><p class="cardtext">아라AI를 노트북에 깔아요</p></div>
+<div class="card"><p class="cardnum">2</p><h3>로그인</h3><p class="cardtext">이메일로 온 코드 6자리</p></div>
+<div class="card"><p class="cardnum">3</p><h3>Claude Code</h3><p class="cardtext">게임을 만들어 줄 AI 도우미</p></div>
+<div class="card"><p class="cardnum">4</p><h3>스킬 설치</h3><p class="cardtext">앱에서 버튼 한 번</p></div>
+<div class="card"><p class="cardnum">5</p><h3>말로 만들기</h3><p class="cardtext">“게임 만들어 줘”</p></div>
+<div class="card"><p class="cardnum">6</p><h3>올리고 같이 하기</h3><p class="cardtext">마켓에 올리고 방 만들기</p></div>
+</div>
+<aside>1번부터 4번까지가 세팅, 5번이 만들기, 6번이 올리고 놀기입니다. 세팅은 한 번만 하면 됩니다.</aside>
+</section></div>
+<div class="frame"><section id="ready" data-transition="fade">
+<p class="eyebrow">세팅 · 시작 전에</p>
+<h2>준비물 세 가지</h2>
+<div class="grid3">
+<div class="card"><h3>노트북</h3><p class="cardtext">Mac은 M1 이후(Apple Silicon)<br>Windows는 64비트</p></div>
+<div class="card"><h3>이메일</h3><p class="cardtext">로그인 코드를 받을 주소<br>지금 메일함을 열 수 있어야 해요</p></div>
+<div class="card"><h3>휴대폰의 토스 앱</h3><p class="cardtext">작전타임에 가입할 때 한 번 써요</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">Intel Mac에는 앱을 설치할 수 없어요. 옆 사람과 함께 해 주세요.</p>
+<aside>Intel Mac인지 모르겠으면 왼쪽 위 사과 메뉴의 이 Mac에 관하여에서 칩을 확인합니다.</aside>
+</section></div>
+<div class="frame"><section id="mac" data-transition="fade">
+<p class="eyebrow">세팅 1 · 앱 설치</p>
+<h2>Mac에 설치하기</h2>
+<div class="row">
+<div class="col">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="steptext">QR로 들어가 <span class="key">.dmg</span> 파일 받기</p></div>
+<div class="step"><div class="n">2</div><p class="steptext">열어서 <span class="key">아라AI</span>를 응용 프로그램으로 끌기</p></div>
+<div class="step"><div class="n">3</div><p class="steptext">응용 프로그램에서 <span class="key">아라AI</span> 열기</p></div>
+</div>
+</div>
+<div class="qr"><img src="deck-assets/qr-download.png" alt="아라AI 다운로드 페이지로 가는 QR 코드"><p class="qrcap">github.com/ByeongDoo-Han/<br>ara-ai-download</p></div>
+</div>
+<aside>받는 파일 이름은 Ara-AI-0.8.0-mac-arm64.dmg 입니다. Apple 공증을 받은 파일이라 경고 없이 열립니다.</aside>
+</section></div>
+<div class="frame"><section id="win" data-transition="fade">
+<p class="eyebrow">세팅 1 · 앱 설치</p>
+<h2>Windows에 설치하기</h2>
+<div class="row">
+<div class="col">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="steptext">QR로 들어가 <span class="key">setup.exe</span> 받기</p></div>
+<div class="step"><div class="n">2</div><p class="steptext">“PC 보호” 창이 뜨면 <span class="key">추가 정보 → 실행</span></p></div>
+<div class="step"><div class="n">3</div><p class="steptext">시작 메뉴에서 <span class="key">아라AI</span> 열기</p></div>
+</div>
+</div>
+<div class="qr"><img src="deck-assets/qr-download.png" alt="아라AI 다운로드 페이지로 가는 QR 코드"><p class="qrcap">github.com/ByeongDoo-Han/<br>ara-ai-download</p></div>
+</div>
+<aside>받는 파일 이름은 Ara-AI-0.8.0-win-x64-setup.exe 입니다. 아직 코드 서명 전이라 Windows가 경고를 한 번 띄웁니다.</aside>
+</section></div>
+<div class="frame"><section id="login" class="tint" data-transition="fade">
+<p class="eyebrow">세팅 2 · 로그인</p>
+<h2>가입하고 로그인하기</h2>
+<div class="row">
+<div class="col">
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="steptext">휴대폰으로 QR 찍고 <span class="key">작전타임</span> 가입</p></div>
+<div class="step"><div class="n">2</div><p class="steptext">앱에 그 이메일을 넣고 <span class="key">인증 코드 받기</span></p></div>
+<div class="step"><div class="n">3</div><p class="steptext">메일로 온 <span class="key">6자리 코드</span> 넣기</p></div>
+</div>
+</div>
+<div class="qr"><img src="deck-assets/qr-signup.svg" alt="토스에서 작전타임을 여는 QR 코드"><p class="qrcap">토스 앱의 작전타임</p></div>
+</div>
+<p class="note">비밀번호는 없어요. 코드는 10분 동안 쓸 수 있고, 1분에 한 번 다시 받을 수 있어요.</p>
+<aside>같은 QR이 앱 로그인 화면의 회원가입 버튼에도 나옵니다. 이미 작전타임 계정이 있으면 2번부터 합니다.</aside>
+</section></div>
+<div class="frame"><section id="fork" class="accent" data-transition="fade">
+<p class="eyebrow">세팅 3 · AI 도우미</p>
+<h2>Claude Code가 있나요?</h2>
+<div class="two">
+<div class="choice"><h3>있어요</h3><p class="body">터미널에 claude 를 쳐서 열리면 다음 장은 건너뛰어요.</p></div>
+<div class="choice"><h3>없어요</h3><p class="body">다음 장에서 명령 한 줄로 설치해요.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="body">Codex를 쓰는 분도 그대로 따라 하면 돼요. 같은 스킬이 설치돼요.</p>
+<aside>Claude Code는 터미널에서 말로 일을 시키는 AI 코딩 도우미입니다. 오늘은 이 도우미가 게임을 대신 만들어 줍니다.</aside>
+</section></div>
+<div class="frame"><section id="claude" data-transition="fade">
+<p class="eyebrow">세팅 3 · AI 도우미</p>
+<h2>Claude Code 설치하기</h2>
+<p class="cmdlabel">Mac: 터미널에 붙여 넣기</p>
+<p class="cmd">curl -fsSL https://claude.ai/install.sh | bash</p>
+<p class="cmdlabel">Windows: PowerShell에 붙여 넣기</p>
+<p class="cmd">irm https://claude.ai/install.ps1 | iex</p>
+<p class="cmdlabel">설치가 끝나면 터미널을 새로 열고</p>
+<p class="cmd">claude</p>
+<div class="spacer"></div>
+<p class="note">처음 열면 브라우저에서 Claude 계정으로 로그인해요. 유료 구독이나 API 계정이 있어야 해요.</p>
+<aside>Mac의 터미널은 Spotlight에서 터미널, Windows의 PowerShell은 시작 메뉴에서 PowerShell을 찾습니다. 설치 안내는 code.claude.com/docs 에 있습니다.</aside>
+</section></div>
+<div class="frame"><section id="node" data-transition="fade">
+<p class="eyebrow">세팅 3 · AI 도우미</p>
+<h2>Node.js 22 확인하기</h2>
+<p class="cmdlabel">터미널에 입력</p>
+<p class="cmd">node -v</p>
+<div class="steps">
+<div class="step"><div class="n">네</div><p class="steptext"><span class="key">v22</span> 이상의 숫자가 나오면 통과</p></div>
+<div class="step"><div class="n">!</div><p class="steptext">없거나 낮으면 <span class="key">nodejs.org</span>에서 LTS 설치</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">설치한 뒤에는 터미널을 닫고 다시 열어야 숫자가 바뀌어요.</p>
+<aside>Node.js는 게임 만들기 도구가 돌아가는 데 필요합니다. 따로 npm install 할 것은 없습니다.</aside>
+</section></div>
+<div class="frame"><section id="skill" class="tint" data-transition="fade">
+<p class="eyebrow">만들기 1 · 스킬</p>
+<h2>스킬 설치는 버튼 한 번</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="steptext">아라AI 앱 위쪽의 <span class="key">미니게임</span></p></div>
+<div class="step"><div class="n">2</div><p class="steptext"><span class="key">게임 마켓</span> 탭</p></div>
+<div class="step"><div class="n">3</div><p class="steptext">“스킬 받기” 칸의 <span class="key">스킬 설치</span> 누르기</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">스킬은 AI 도우미에게 아라AI 게임 만드는 법을 알려 주는 설명서예요. Claude Code와 Codex에 함께 설치돼요.</p>
+<aside>설치되는 스킬 이름은 saram-game 입니다. 이미 설치돼 있으면 버튼이 스킬 업데이트나 스킬 다시 설치로 보입니다.</aside>
+</section></div>
+<div class="frame"><section id="start" data-transition="fade">
+<p class="eyebrow">만들기 2 · 시작</p>
+<h2>폴더를 만들고 말을 걸어요</h2>
+<p class="cmdlabel">터미널에 한 줄씩 입력</p>
+<p class="cmd">mkdir saram-games<br>cd saram-games<br>claude</p>
+<p class="cmdlabel">Claude Code가 열리면 이렇게 말해요</p>
+<p class="say">“게임 만들어 줘”</p>
+<div class="spacer"></div>
+<p class="note">만든 게임은 이 폴더의 games 안에 생겨요. 이 폴더 위치를 기억해 두세요.</p>
+<aside>이미 생각해 둔 놀이가 있으면 스무고개 같은 게임 만들어 줘 처럼 바로 말해도 됩니다.</aside>
+</section></div>
+<div class="frame"><section id="questions" data-transition="fade">
+<p class="eyebrow">만들기 3 · 기획</p>
+<h2>도우미가 하나씩 물어봐요</h2>
+<div class="grid3">
+<div class="card"><h3>어떤 놀이?</h3><p class="cardtext">무엇이 재미있는 게임인가요</p></div>
+<div class="card"><h3>누구와?</h3><p class="cardtext">나와 내 아라 둘이, 또는 여럿이</p></div>
+<div class="card"><h3>아라의 역할</h3><p class="cardtext">출제자, 상대, 같은 편</p></div>
+<div class="card"><h3>이기는 법</h3><p class="cardtext">점수, 판 수, 끝나는 때</p></div>
+<div class="card"><h3>어디서?</h3><p class="cardtext">키링, 데스크톱, 또는 둘 다</p></div>
+<div class="card"><h3>카드 그림</h3><p class="cardtext">마켓에 보일 귀여운 그림</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">모르겠으면 “알아서 정해 줘”. 마지막에 “이대로 만들까요?”라고 물으면 “응”이라고 답해요. 만들기와 검사는 도우미가 해요.</p>
+<aside>질문은 한 번에 하나씩 옵니다. 답을 다 하면 도우미가 요약을 보여 주고, 확인하면 게임 파일을 만들고 스스로 검사합니다.</aside>
+</section></div>
+<div class="frame"><section id="publish" class="tint" data-transition="fade">
+<p class="eyebrow">올리기</p>
+<h2>마켓에 올리기</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="steptext">앱의 미니게임 → 게임 마켓 → <span class="key">게임 올리기</span></p></div>
+<div class="step"><div class="n">2</div><p class="steptext">saram-games 안의 <span class="key">내 게임 폴더</span> 고르기</p></div>
+<div class="step"><div class="n">3</div><p class="steptext"><span class="key">해 보기</span>로 내 아라와 먼저 해 보기</p></div>
+<div class="step"><div class="n">4</div><p class="steptext"><span class="key">마켓에 올리기</span>를 누르면 바로 공개</p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">“고칠 것”이 나오면 그 글을 도우미에게 그대로 전하고, 고친 뒤 다시 확인을 눌러요.</p>
+<aside>게임 폴더는 saram-games 안의 games 안에 게임 이름으로 있습니다. 같이 하기 게임은 올린 뒤에 방을 만들어서 해 볼 수 있습니다.</aside>
+</section></div>
+<div class="frame"><section id="play" class="dark" data-transition="fade">
+<p class="eyebrow">같이 하기</p>
+<h2>방을 만들고 친구를 불러요</h2>
+<div class="steps">
+<div class="step"><div class="n">1</div><p class="steptext">미니게임 → <span class="key">게임 생성</span> → 같이 하기 → 내 게임</p></div>
+<div class="step"><div class="n">2</div><p class="steptext">방 이름을 정하고 <span class="key">방 만들기</span></p></div>
+<div class="step"><div class="n">3</div><p class="steptext">친구는 <span class="key">게임 방 목록</span>에서 들어가기</p></div>
+<div class="step"><div class="n">4</div><p class="steptext">모이면 방장이 <span class="key">게임 시작</span></p></div>
+</div>
+<div class="spacer"></div>
+<p class="note">혼자 하는 게임은 게임 생성에서 누르면 바로 시작해요. 막히면 손을 들어 주세요.</p>
+<aside>친구는 게임을 미리 받지 않아도 방에 들어갈 때 받아집니다. 다른 사람이 올린 게임도 게임 마켓에서 받아서 해 볼 수 있습니다.</aside>
+</section></div>
+<script>
+function fit(){var w=document.documentElement.clientWidth,h=window.innerHeight;var s=Math.min(w/1920,w>h?(h-24)/1080:9);document.body.style.setProperty("--s",s);}
+fit();addEventListener("resize",fit);
+</script>
 </body>
 </html>
